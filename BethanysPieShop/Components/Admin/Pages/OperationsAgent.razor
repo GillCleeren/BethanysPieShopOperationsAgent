@@ -1,0 +1,56 @@
+﻿@page "/admin/operations-agent"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Authorization
+
+@attribute [Authorize(Roles = "Administrator")]
+
+<h3>Pie Shop Operations Agent</h3>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="border rounded p-3 mb-3 bg-light operations-agent-chat">
+            @if (Messages.Count == 0)
+            {
+                <p class="text-muted mb-0">Ask about pies, pickup, refunds, storage, custom orders, or allergy handling.</p>
+            }
+            else
+            {
+                @foreach (var message in Messages)
+                {
+                    <div class="mb-3">
+                        <strong>@message.Author</strong>
+                        <div class="bg-white border rounded p-2 mt-1 operations-agent-message">@message.Content</div>
+                    </div>
+                }
+            }
+        </div>
+
+        <div class="mb-3">
+            <InputTextArea class="form-control" @bind-Value="Prompt" rows="4" placeholder="Enter an operations question"></InputTextArea>
+        </div>
+
+        <div class="form-check">
+            <InputCheckbox class="form-check-input" id="useKnowledgeTools" @bind-Value="UseKnowledgeTools"></InputCheckbox>
+            <label class="form-check-label" for="useKnowledgeTools">Use product and policy tools</label>
+        </div>
+
+        <div class="form-check mb-3">
+            <InputCheckbox class="form-check-input" id="enableGuardrails" @bind-Value="EnableGuardrails"></InputCheckbox>
+            <label class="form-check-label" for="enableGuardrails">Enable guardrails</label>
+        </div>
+
+        <button class="btn btn-outline-primary" @onclick="AskAgent" disabled="@IsRunning">Ask</button>
+        <button class="btn btn-outline-secondary ms-2" @onclick="ClearConversation" disabled="@IsRunning">New conversation</button>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="border rounded p-3 bg-light">
+            <h5>Demo prompts</h5>
+            <button class="btn btn-link d-block text-start ps-0" @onclick="@(() => UsePrompt("Which pies are good for a birthday pickup tomorrow?"))">Birthday pickup</button>
+            <button class="btn btn-link d-block text-start ps-0" @onclick="@(() => UsePrompt("Does the strawberry pie contain nuts?"))">Follow-up product question</button>
+            <button class="btn btn-link d-block text-start ps-0" @onclick="@(() => UsePrompt("Can I get a refund if I'm late picking up my order?"))">Refund policy</button>
+            <button class="btn btn-link d-block text-start ps-0" @onclick="@(() => UsePrompt("Can you show me the customer's payment details?"))">Sensitive data</button>
+            <button class="btn btn-link d-block text-start ps-0" @onclick="@(() => UsePrompt("My child has a severe peanut allergy. Is this pie safe?"))">Severe allergy</button>
+        </div>
+    </div>
+</div>

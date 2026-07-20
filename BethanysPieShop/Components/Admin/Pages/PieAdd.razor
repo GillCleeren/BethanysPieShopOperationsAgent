@@ -1,0 +1,66 @@
+﻿@page "/admin/pieadd"
+@rendermode InteractiveServer
+@attribute [Authorize(Roles = "Administrator")]
+
+@using Microsoft.AspNetCore.Authorization
+
+<h3>Add New Pie</h3>
+
+@if (!IsSaved)
+{
+    <EditForm Model="Pie" OnSubmit="OnSubmit" Enhance FormName="AddPieForm">
+
+        <div class="row mb-3">
+            <label for="Name" class="col-form-label col-md-3">Name: </label>
+            <div class="col-md-8">
+                <InputText id="Name" class="form-control col-md-8" @bind-Value="@Pie.Name" placeholder="Enter pie name"></InputText>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="shortDescription" class="col-form-label col-md-3">Short description: </label>
+            <div class="col-md-8">
+                <InputText id="shortDescription" class="form-control col-md-8" @bind-Value="@Pie.ShortDescription" placeholder="Enter short description"></InputText>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="longDescription" class="col-form-label col-md-3">Long description: </label>
+            <div class="col-md-8">
+                <InputTextArea id="longDescription" class="form-control" @bind-Value="@Pie.LongDescription" placeholder="Enter long description"></InputTextArea>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="imageUrl" class="col-form-label col-md-3">Image: </label>
+            <div class="col-md-8">
+                <InputText id="imageUrl" class="form-control col-md-8" @bind-Value="@Pie.ImageUrl" placeholder="Enter image URL"></InputText>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="shortDescription" class="col-form-label col-md-3">Alt text: </label>
+            <div class="col-md-8">
+                <InputText id="shortDescription" class="form-control col-md-8" @bind-Value="@Pie.AltText" placeholder="Enter ALT text for image"></InputText>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="price" class="col-form-label col-md-3">Price: </label>
+            <div class="col-md-8">
+                <InputNumber id="price" class="form-control col-md-8" @bind-Value="@Pie.Price" placeholder="Enter price"></InputNumber>
+            </div>
+        </div>
+
+        <div>
+            <button type="submit" class="btn btn-outline-primary ms-1">Submit</button>
+        </div>
+
+    </EditForm>
+}
+else
+{
+    <h4 class="text-success">@Message</h4>
+} 
+
+
