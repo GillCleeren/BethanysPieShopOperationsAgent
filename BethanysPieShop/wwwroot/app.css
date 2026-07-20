@@ -12468,10 +12468,25 @@ h6, .h6 {
 
 .operations-agent-chat {
     min-height: 360px;
+    background-color: #fff !important;
+    border-color: #C87D52 !important;
+    box-shadow: 0 2px 6px rgba(200, 125, 82, 0.12);
 }
 
 .operations-agent-message {
     white-space: pre-wrap;
+}
+
+.operations-agent-demos {
+    background-color: #fff9f6 !important;
+    border-color: #C87D52 !important;
+}
+
+.operations-agent-demos h5 {
+    color: #C87D52;
+    border-bottom: 1px solid rgba(200, 125, 82, 0.3);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
 }
 
 
